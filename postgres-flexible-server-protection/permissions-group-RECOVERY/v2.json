@@ -38,7 +38,7 @@
       },
       {
         "value": "Microsoft.Network/privateDnsZones/virtualNetworkLinks/read",
-        "use_case": "Reading the VNet-to-DNS-zone link during recovery; Azure performs a read-check on the link before deciding to create or update it on the flex-server PUT.",
+        "use_case": "Reading the VNet-to-DNS-zone link during recovery; Azure performs a read-check on the link before deciding to create or update it on the flex-server PUT. Validated against a real PUT against an empty DNS zone: removing this action fires AuthorizationFailed on Microsoft.Network/privateDnsZones/virtualNetworkLinks/read before the link is touched.",
         "scope": "subscription"
       },
       {
@@ -66,7 +66,7 @@
     "DataActions": [
       {
         "value": "Microsoft.KeyVault/vaults/keys/read",
-        "use_case": "Listing customer-managed keys in the recovery wizard encryption configuration step (Key Vault data plane action).",
+        "use_case": "Listing customer-managed keys in the recovery wizard encryption configuration step (Key Vault data plane action; required when the vault uses Azure RBAC authorization).",
         "scope": "subscription"
       }
     ],

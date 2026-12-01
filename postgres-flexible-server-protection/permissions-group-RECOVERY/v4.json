@@ -18,7 +18,7 @@
       },
       {
         "value": "Microsoft.DBforPostgreSQL/flexibleServers/restart/action",
-        "use_case": "Restarting the recovery target after writing the source server's captured shared_preload_libraries, which takes effect only once the postmaster is cycled. Issued only when the captured list adds a library the target does not already load. Subscription scope because the bring-your-own target server can be in any resource group in the subscription.",
+        "use_case": "Restarting the recovery target after writing the source server's captured shared_preload_libraries, which is PGC_POSTMASTER scope and takes effect only once the postmaster is cycled. Issued only when the captured list adds a library the target does not already load. Subscription scope because the bring-your-own target server can be in any resource group in the subscription.",
         "scope": "subscription"
       },
       {
@@ -53,7 +53,7 @@
       },
       {
         "value": "Microsoft.Network/privateDnsZones/virtualNetworkLinks/read",
-        "use_case": "Reading the VNet-to-DNS-zone link during recovery; Azure performs a read-check on the link before deciding to create or update it on the flex-server PUT.",
+        "use_case": "Reading the VNet-to-DNS-zone link during recovery; Azure performs a read-check on the link before deciding to create or update it on the flex-server PUT. Validated against a real PUT against an empty DNS zone: removing this action fires AuthorizationFailed on Microsoft.Network/privateDnsZones/virtualNetworkLinks/read before the link is touched.",
         "scope": "subscription"
       },
       {
@@ -78,7 +78,7 @@
       },
       {
         "value": "Microsoft.KeyVault/vaults/keys/read",
-        "use_case": "Listing customer-managed keys in the recovery wizard encryption configuration step. The wizard reads keys via the ARM control plane, which is authorized by this control-plane Action, not the Key Vault data-plane DataAction.",
+        "use_case": "Listing customer-managed keys in the recovery wizard encryption configuration step. The wizard reads keys via the ARM control plane (allAzureEncryptionKeys -> KeysClient.ListComplete), which is authorized by this control-plane Action, not the Key Vault data-plane DataAction.",
         "scope": "subscription"
       }
     ],
